@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { getWeatherDescription } from '../utils/weatherUtils';
 
+import { motion } from 'framer-motion';
+
 const WeatherCard = ({ weather, location, category }) => {
   const [localTime, setLocalTime] = useState('');
   
@@ -65,7 +67,12 @@ const WeatherCard = ({ weather, location, category }) => {
   const isDay = current.is_day === 1;
 
   return (
-    <div className="weather-card">
+    <motion.div 
+      className="weather-card"
+      initial={{ opacity: 0, x: -20, scale: 0.95 }}
+      animate={{ opacity: 1, x: 0, scale: 1 }}
+      transition={{ duration: 0.6, type: 'spring' }}
+    >
       <div className="city-header">
         <h2 className="city-name">{location.name}, {location.country}</h2>
         <div className="local-time">
@@ -108,7 +115,7 @@ const WeatherCard = ({ weather, location, category }) => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

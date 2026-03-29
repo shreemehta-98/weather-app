@@ -5,6 +5,8 @@ import { getWeatherCategory } from './utils/weatherUtils';
 import WeatherCard from './components/WeatherCard';
 import WeatherBackground from './components/WeatherBackground';
 
+import ForecastList from './components/ForecastList';
+
 function App() {
   const [cityInput, setCityInput] = useState('');
   const [weatherData, setWeatherData] = useState(null);
@@ -85,11 +87,14 @@ function App() {
       )}
 
       {!loading && !error && weatherData && locationData && (
-        <WeatherCard 
-          weather={weatherData} 
-          location={locationData} 
-          category={category} 
-        />
+        <div className="dashboard-layout">
+          <WeatherCard 
+            weather={weatherData} 
+            location={locationData} 
+            category={category} 
+          />
+          <ForecastList daily={weatherData.daily} />
+        </div>
       )}
     </div>
   );
